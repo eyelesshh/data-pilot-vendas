@@ -11,6 +11,10 @@ Painel de vendas em Python que também responde perguntas em português. Projeto
 - **Painel:** receita total, pedidos concluídos, ticket médio, clientes únicos, receita por cliente, taxa de cancelamento, receita por mês e as cinco cidades que mais vendem, com filtro por categoria.
 - **Conversa:** perguntas em português sobre as vendas. Abaixo de cada resposta aparecem as funções usadas e o que elas calcularam, para conferir com o painel.
 
+Conversa real com o modelo gratuito, com os mesmos números do painel:
+
+![Pergunta respondida no chat](docs/conversa.png)
+
 ## De onde vêm os dados
 
 A base é **fictícia**. O script `scripts/gerar_dados.py` cria `data/sales.csv` com 1.200 pedidos de 2025 e 25 linhas repetidas, datas em dois formatos e status escritos de várias formas, para que a limpeza tenha o que resolver.
