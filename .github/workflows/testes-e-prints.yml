@@ -1,0 +1,38 @@
+name: Testes e prints
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "data/**", "README.md"]
+permissions:
+  contents: write
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt playwright
+      - run: playwright install --with-deps chromium
+      - name: Gerar e limpar a base
+        run: |
+          python scripts/gerar_dados.py
+          python -m src.preparo
+      - run: python -m pytest -q
+      - name: Prints do app
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: openrouter/free
+        run: python scripts/prints.py
+      - name: Salvar base e prints
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet || git commit -m "Atualiza base e prints"
+          git pull --rebase
+          git push
